@@ -6,18 +6,6 @@ data "aws_vpc" "vpc" {
   }
 }
 
-data "aws_subnets" "public" {
-
-  filter {
-    name   = "vpc-id"
-    values = [data.aws_vpc.vpc.id]
-  }
-  filter {
-    name   = "tag:Name"
-    values = ["sub-public-*"]
-  }
-}
-
 data "aws_subnets" "web" {
 
   filter {
