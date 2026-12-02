@@ -193,7 +193,7 @@ variable "fe_ami_name" {
 
 variable "fe_domain_name" {
   type        = string
-  description = "Domain name of the ACM certificate used for the external ALB"
+  description = "Domain name of the ACM certificate used for the ALB"
   default     = "*.companieshouse.gov.uk"
 }
 
@@ -258,12 +258,6 @@ variable "fe_instance_size" {
   description = "EC2 instance size required for FE instances"
 }
 
-variable "fe_public_access_cidrs" {
-  type        = list(string)
-  description = "List of CIDR blocks requiring public access"
-  default     = []
-}
-
 variable "fe_access_cidrs" {
   type        = list(any)
   description = "List of additional CIDRs requiring access via the internal ALB"
@@ -280,18 +274,6 @@ variable "fe_ftp_int_passive_ports_end" {
   type        = number
   default     = 60420
   description = "The ending port that will define the range of ports used for FTP passive mode on the Internal FTP server"
-}
-
-variable "fe_ftp_ext_passive_ports_start" {
-  type        = number
-  default     = 60451
-  description = "The starting port that will define the range of ports used for FTP passive mode on the External FTP server"
-}
-
-variable "fe_ftp_ext_passive_ports_end" {
-  type        = number
-  default     = 60470
-  description = "The ending port that will define the range of ports used for FTP passive mode on the External FTP server"
 }
 
 variable "fe_ftp_root_dir" {
