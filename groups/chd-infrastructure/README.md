@@ -25,17 +25,13 @@
 | <a name="module_bep_asg"></a> [bep\_asg](#module\_bep\_asg) | git@github.com:companieshouse/terraform-modules//aws/terraform-aws-autoscaling | tags/1.0.360 |
 | <a name="module_chd_bep_asg_security_group"></a> [chd\_bep\_asg\_security\_group](#module\_chd\_bep\_asg\_security\_group) | terraform-aws-modules/security-group/aws | 5.3.1 |
 | <a name="module_chd_bep_profile"></a> [chd\_bep\_profile](#module\_chd\_bep\_profile) | git@github.com:companieshouse/terraform-modules//aws/instance_profile | tags/1.0.360 |
-| <a name="module_chd_external_alb"></a> [chd\_external\_alb](#module\_chd\_external\_alb) | terraform-aws-modules/alb/aws | 6.7.0 |
-| <a name="module_chd_external_alb_security_group"></a> [chd\_external\_alb\_security\_group](#module\_chd\_external\_alb\_security\_group) | terraform-aws-modules/security-group/aws | 5.3.1 |
 | <a name="module_chd_fe_asg_security_group"></a> [chd\_fe\_asg\_security\_group](#module\_chd\_fe\_asg\_security\_group) | terraform-aws-modules/security-group/aws | 5.3.1 |
 | <a name="module_chd_fe_profile"></a> [chd\_fe\_profile](#module\_chd\_fe\_profile) | git@github.com:companieshouse/terraform-modules//aws/instance_profile | tags/1.0.360 |
 | <a name="module_chd_internal_alb"></a> [chd\_internal\_alb](#module\_chd\_internal\_alb) | terraform-aws-modules/alb/aws | 6.7.0 |
 | <a name="module_chd_internal_alb_security_group"></a> [chd\_internal\_alb\_security\_group](#module\_chd\_internal\_alb\_security\_group) | terraform-aws-modules/security-group/aws | 5.3.1 |
 | <a name="module_cloudwatch_sns_notifications"></a> [cloudwatch\_sns\_notifications](#module\_cloudwatch\_sns\_notifications) | terraform-aws-modules/sns/aws | 3.3.0 |
-| <a name="module_external_alb_alarms"></a> [external\_alb\_alarms](#module\_external\_alb\_alarms) | git@github.com:companieshouse/terraform-modules//aws/alb-cloudwatch-alarms | tags/1.0.357 |
 | <a name="module_fe_asg"></a> [fe\_asg](#module\_fe\_asg) | git@github.com:companieshouse/terraform-modules//aws/terraform-aws-autoscaling | tags/1.0.360 |
 | <a name="module_internal_alb_alarms"></a> [internal\_alb\_alarms](#module\_internal\_alb\_alarms) | git@github.com:companieshouse/terraform-modules//aws/alb-cloudwatch-alarms | tags/1.0.357 |
-| <a name="module_nlb_fe_external"></a> [nlb\_fe\_external](#module\_nlb\_fe\_external) | terraform-aws-modules/alb/aws | 6.7.0 |
 | <a name="module_nlb_fe_internal"></a> [nlb\_fe\_internal](#module\_nlb\_fe\_internal) | terraform-aws-modules/alb/aws | 6.7.0 |
 
 ## Resources
@@ -57,13 +53,11 @@
 | [aws_ami.chd_fe_ami](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/ami) | data source |
 | [aws_caller_identity.current](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/caller_identity) | data source |
 | [aws_network_interface.nlb](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/network_interface) | data source |
-| [aws_network_interface.nlb_fe_external](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/network_interface) | data source |
 | [aws_network_interface.nlb_fe_internal](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/network_interface) | data source |
 | [aws_route53_zone.private_zone](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/route53_zone) | data source |
 | [aws_security_group.identity_gateway](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/security_group) | data source |
 | [aws_subnets.application](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/subnets) | data source |
 | [aws_subnets.data](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/subnets) | data source |
-| [aws_subnets.public](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/subnets) | data source |
 | [aws_subnets.web](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/subnets) | data source |
 | [aws_vpc.vpc](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/vpc) | data source |
 | [cloudinit_config.bep_userdata_config](https://registry.terraform.io/providers/hashicorp/cloudinit/latest/docs/data-sources/config) | data source |
@@ -116,16 +110,13 @@
 | <a name="input_fe_asg_schedule_stop"></a> [fe\_asg\_schedule\_stop](#input\_fe\_asg\_schedule\_stop) | Schedule an auto-stop on the FE ASG | `bool` | `false` | no |
 | <a name="input_fe_cw_logs"></a> [fe\_cw\_logs](#input\_fe\_cw\_logs) | Map of log file information; used to create log groups, IAM permissions and passed to the application to configure remote logging | `map(any)` | `{}` | no |
 | <a name="input_fe_default_log_group_retention_in_days"></a> [fe\_default\_log\_group\_retention\_in\_days](#input\_fe\_default\_log\_group\_retention\_in\_days) | Total days to retain logs in CloudWatch log group if not specified for specific logs | `number` | `14` | no |
-| <a name="input_fe_domain_name"></a> [fe\_domain\_name](#input\_fe\_domain\_name) | Domain name of the ACM certificate used for the external ALB | `string` | `"*.companieshouse.gov.uk"` | no |
-| <a name="input_fe_ftp_ext_passive_ports_end"></a> [fe\_ftp\_ext\_passive\_ports\_end](#input\_fe\_ftp\_ext\_passive\_ports\_end) | The ending port that will define the range of ports used for FTP passive mode on the External FTP server | `number` | `60470` | no |
-| <a name="input_fe_ftp_ext_passive_ports_start"></a> [fe\_ftp\_ext\_passive\_ports\_start](#input\_fe\_ftp\_ext\_passive\_ports\_start) | The starting port that will define the range of ports used for FTP passive mode on the External FTP server | `number` | `60451` | no |
+| <a name="input_fe_domain_name"></a> [fe\_domain\_name](#input\_fe\_domain\_name) | Domain name of the ACM certificate used for the ALB | `string` | `"*.companieshouse.gov.uk"` | no |
 | <a name="input_fe_ftp_int_passive_ports_end"></a> [fe\_ftp\_int\_passive\_ports\_end](#input\_fe\_ftp\_int\_passive\_ports\_end) | The ending port that will define the range of ports used for FTP passive mode on the Internal FTP server | `number` | `60420` | no |
 | <a name="input_fe_ftp_int_passive_ports_start"></a> [fe\_ftp\_int\_passive\_ports\_start](#input\_fe\_ftp\_int\_passive\_ports\_start) | The starting port that will define the range of ports used for FTP passive mode on the Internal FTP server | `number` | `60401` | no |
 | <a name="input_fe_ftp_root_dir"></a> [fe\_ftp\_root\_dir](#input\_fe\_ftp\_root\_dir) | Path for the FTP server's root directory | `string` | `"/mnt/nfs/chd/"` | no |
 | <a name="input_fe_health_check_path"></a> [fe\_health\_check\_path](#input\_fe\_health\_check\_path) | Target group health check path | `string` | `"/"` | no |
 | <a name="input_fe_instance_size"></a> [fe\_instance\_size](#input\_fe\_instance\_size) | EC2 instance size required for FE instances | `string` | n/a | yes |
 | <a name="input_fe_online_mount_path"></a> [fe\_online\_mount\_path](#input\_fe\_online\_mount\_path) | Path to the online NFS mount | `string` | `"/mnt/nfs/chd/online"` | no |
-| <a name="input_fe_public_access_cidrs"></a> [fe\_public\_access\_cidrs](#input\_fe\_public\_access\_cidrs) | List of CIDR blocks requiring public access | `list(string)` | `[]` | no |
 | <a name="input_fe_service_port"></a> [fe\_service\_port](#input\_fe\_service\_port) | Target group backend port | `number` | `80` | no |
 | <a name="input_hashicorp_vault_password"></a> [hashicorp\_vault\_password](#input\_hashicorp\_vault\_password) | The password used when retrieving configuration from Hashicorp Vault | `string` | n/a | yes |
 | <a name="input_hashicorp_vault_username"></a> [hashicorp\_vault\_username](#input\_hashicorp\_vault\_username) | The username used when retrieving configuration from Hashicorp Vault | `string` | n/a | yes |

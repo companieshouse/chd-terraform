@@ -38,47 +38,15 @@ module "chd_fe_asg_security_group" {
       description = "Allow FTP passive connections from internal NLB"
       cidr_blocks = join(",", formatlist("%s/32", [for eni in data.aws_network_interface.nlb_fe_internal : eni.private_ip]))
     },
-    {
-      from_port   = 2121
-      to_port     = 2121
-      protocol    = "tcp"
-      description = "Allow FTP connections from external NLB"
-      cidr_blocks = join(",", formatlist("%s/32", [for eni in data.aws_network_interface.nlb_fe_external : eni.private_ip]))
-    },
-    {
-      from_port   = var.fe_ftp_ext_passive_ports_start
-      to_port     = var.fe_ftp_ext_passive_ports_end
-      protocol    = "tcp"
-      description = "Allow FTP passive connections from external NLB"
-      cidr_blocks = join(",", formatlist("%s/32", [for eni in data.aws_network_interface.nlb_fe_external : eni.private_ip]))
-    },
-    {
-      from_port   = 2121
-      to_port     = 2121
-      protocol    = "tcp"
-      description = "Allow FTP connections from external"
-      cidr_blocks = join(",", var.fe_public_access_cidrs)
-    },
-    {
-      from_port   = var.fe_ftp_ext_passive_ports_start
-      to_port     = var.fe_ftp_ext_passive_ports_end
-      protocol    = "tcp"
-      description = "Allow FTP passive connections from external"
-      cidr_blocks = join(",", var.fe_public_access_cidrs)
-    },
   ]
 
   computed_ingress_with_source_security_group_id = [
     {
       rule                     = "http-80-tcp"
       source_security_group_id = module.chd_internal_alb_security_group.security_group_id
-    },
-    {
-      rule                     = "http-80-tcp"
-      source_security_group_id = module.chd_external_alb_security_group.security_group_id
     }
   ]
-  number_of_computed_ingress_with_source_security_group_id = 2
+  number_of_computed_ingress_with_source_security_group_id = 1
 
   egress_rules = ["all-all"]
 
@@ -169,14 +137,13 @@ module "fe_asg" {
   key_name                       = aws_key_pair.chd_keypair.key_name
   termination_policies           = ["OldestLaunchConfiguration"]
   target_group_arns = concat(
-    module.chd_external_alb.target_group_arns,
     module.chd_internal_alb.target_group_arns,
-    flatten(
-      [
-        for num in range(2, length(module.nlb_fe_internal.target_group_arns)) : [
-          [module.nlb_fe_internal.target_group_arns[num], module.nlb_fe_external.target_group_arns[num]]
-        ]
-      ]
+    # Exclude indices 0 and 1, which are NLB target groups that forward
+    # to the internal ALB's HTTP and HTTPS listeners rather than instances
+    slice(
+      module.nlb_fe_internal.target_group_arns,
+      2,
+      length(module.nlb_fe_internal.target_group_arns)
     )
   )
 
@@ -192,7 +159,6 @@ module "fe_asg" {
   )
 
   depends_on = [
-    module.chd_external_alb,
     module.chd_internal_alb
   ]
 }
